@@ -355,8 +355,12 @@ export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult[
   const documents = Array.from(doc.querySelectorAll("Document"));
   if (documents.length === 0) throw new Error("Nessun <Document> trovato nel file.");
 
-  return documents.map((docEl, idx) => {
-    const progressivo = String(idx + 1).padStart(5, "0");
+  return documents.map((docEl) => {
+    const rawNumber = docEl.querySelector("Number")?.textContent?.trim() ?? "";
+    const numericPart = rawNumber.replace(/\D/g, "");
+    const progressivo = numericPart
+      ? numericPart.padStart(5, "0")
+      : rawNumber.slice(0, 10) || "00001";
     return convertDocument(docEl, company, progressivo);
   });
 }
