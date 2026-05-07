@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback } from "react";
+import JSZip from "jszip";
 import { convertEasyfattToFatturaPA, type ConversionResult } from "@/lib/converter";
 
 type Step = "idle" | "ready" | "success" | "error";
@@ -7,7 +8,7 @@ export default function App() {
   const [step, setStep] = useState<Step>("idle");
   const [dragging, setDragging] = useState(false);
   const [fileName, setFileName] = useState("");
-  const [result, setResult] = useState<ConversionResult | null>(null);
+  const [results, setResults] = useState<ConversionResult[]>([]);
   const [errorMsg, setErrorMsg] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -24,7 +25,7 @@ export default function App() {
       try {
         const xmlString = e.target?.result as string;
         const converted = convertEasyfattToFatturaPA(xmlString);
-        setResult(converted);
+        setResults(converted);
         setStep("success");
       } catch (err: unknown) {
         setErrorMsg(err instanceof Error ? err.message : "Errore durante la conversione.");
@@ -46,8 +47,7 @@ export default function App() {
     if (file) processFile(file);
   }, [processFile]);
 
-  const handleDownload = () => {
-    if (!result) return;
+  const handleDownloadSingle = (result: ConversionResult) => {
     const blob = new Blob([result.xml], { type: "application/xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -57,13 +57,36 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
+  const handleDownloadAll = async () => {
+    if (results.length === 0) return;
+    if (results.length === 1) {
+      handleDownloadSingle(results[0]);
+      return;
+    }
+    const zip = new JSZip();
+    results.forEach((r) => {
+      zip.file(r.filename, r.xml);
+    });
+    const blob = await zip.generateAsync({ type: "blob" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "fatture_pa.zip";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleReset = () => {
     setStep("idle");
-    setResult(null);
+    setResults([]);
     setFileName("");
     setErrorMsg("");
     if (inputRef.current) inputRef.current.value = "";
   };
+
+  const totalGross = results.reduce((acc, r) => acc + parseFloat(r.totalGross), 0);
+  const totalNet = results.reduce((acc, r) => acc + parseFloat(r.totalNet), 0);
+  const totalVat = results.reduce((acc, r) => acc + parseFloat(r.totalVat), 0);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex flex-col">
@@ -84,17 +107,16 @@ export default function App() {
       <main className="flex-1 flex items-center justify-center px-6 py-12">
         <div className="w-full max-w-2xl space-y-6">
 
-          {/* Step: idle or error */}
+          {/* idle / error */}
           {(step === "idle" || step === "error") && (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
               <div className="px-8 pt-8 pb-6">
                 <h2 className="text-xl font-semibold text-slate-800 mb-1">Carica il file Danea</h2>
                 <p className="text-sm text-slate-500 mb-6">
-                  Trascina qui il file <strong>.DefXml</strong> esportato da Danea Easyfatt,
-                  oppure clicca per selezionarlo.
+                  Trascina qui il file <strong>.DefXml</strong> esportato da Danea Easyfatt.
+                  Supporta file con <strong>una o più fatture</strong>.
                 </p>
 
-                {/* Drop zone */}
                 <div
                   onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
                   onDragLeave={() => setDragging(false)}
@@ -125,7 +147,6 @@ export default function App() {
                   <p className="text-xs text-slate-400 mt-1">Formati supportati: .DefXml, .xml</p>
                 </div>
 
-                {/* Error */}
                 {step === "error" && (
                   <div className="mt-4 p-4 rounded-lg bg-red-50 border border-red-200 flex items-start gap-3">
                     <span className="text-red-500 text-xl mt-0.5">⚠️</span>
@@ -137,7 +158,6 @@ export default function App() {
                 )}
               </div>
 
-              {/* How it works */}
               <div className="bg-slate-50 border-t border-slate-100 px-8 py-5">
                 <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-3">Come funziona</p>
                 <div className="flex gap-6 text-sm text-slate-600">
@@ -151,14 +171,14 @@ export default function App() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-600 font-bold text-xs flex items-center justify-center">3</span>
-                    Scarica il file XML
+                    Scarica gli XML
                   </div>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Step: ready (loading) */}
+          {/* Loading */}
           {step === "ready" && (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-10 flex flex-col items-center justify-center gap-4">
               <div className="w-14 h-14 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" />
@@ -167,61 +187,94 @@ export default function App() {
             </div>
           )}
 
-          {/* Step: success */}
-          {step === "success" && result && (
+          {/* Success */}
+          {step === "success" && results.length > 0 && (
             <div className="space-y-4">
-              {/* Success card */}
+              {/* Header card */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="bg-green-50 border-b border-green-100 px-8 py-5 flex items-center gap-3">
-                  <span className="text-3xl">✅</span>
-                  <div>
-                    <p className="font-semibold text-green-800">Conversione completata!</p>
-                    <p className="text-sm text-green-600">Il file è pronto per il portale dell'Agenzia delle Entrate</p>
+                <div className="bg-green-50 border-b border-green-100 px-8 py-5 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl">✅</span>
+                    <div>
+                      <p className="font-semibold text-green-800">
+                        {results.length === 1
+                          ? "Conversione completata!"
+                          : `${results.length} fatture convertite!`}
+                      </p>
+                      <p className="text-sm text-green-600">File pronti per il portale SDI</p>
+                    </div>
                   </div>
+                  {results.length > 1 && (
+                    <div className="text-right">
+                      <p className="text-xs text-green-600 font-medium">Totale complessivo</p>
+                      <p className="text-xl font-bold text-green-800">€ {totalGross.toFixed(2)}</p>
+                    </div>
+                  )}
                 </div>
 
-                {/* Summary */}
-                <div className="px-8 py-6">
-                  <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="bg-slate-50 rounded-xl p-4">
-                      <p className="text-xs text-slate-400 uppercase tracking-wide font-semibold mb-1">Cliente</p>
-                      <p className="font-medium text-slate-800 text-sm">{result.customerName}</p>
+                {/* Summary totals for multi-invoice */}
+                {results.length > 1 && (
+                  <div className="px-8 py-4 bg-slate-50 border-b border-slate-100 flex gap-6 text-sm">
+                    <div>
+                      <span className="text-slate-400">Imponibile totale: </span>
+                      <span className="font-medium text-slate-700">€ {totalNet.toFixed(2)}</span>
                     </div>
-                    <div className="bg-slate-50 rounded-xl p-4">
-                      <p className="text-xs text-slate-400 uppercase tracking-wide font-semibold mb-1">N° Fattura</p>
-                      <p className="font-medium text-slate-800 text-sm">{result.invoiceNumber} — {result.date}</p>
-                    </div>
-                    <div className="bg-slate-50 rounded-xl p-4">
-                      <p className="text-xs text-slate-400 uppercase tracking-wide font-semibold mb-1">Imponibile</p>
-                      <p className="font-medium text-slate-800">€ {result.totalNet}</p>
-                    </div>
-                    <div className="bg-slate-50 rounded-xl p-4">
-                      <p className="text-xs text-slate-400 uppercase tracking-wide font-semibold mb-1">IVA</p>
-                      <p className="font-medium text-slate-800">€ {result.totalVat}</p>
-                    </div>
-                    <div className="bg-blue-50 rounded-xl p-4 col-span-2">
-                      <p className="text-xs text-blue-400 uppercase tracking-wide font-semibold mb-1">Totale documento</p>
-                      <p className="font-bold text-blue-800 text-lg">€ {result.totalGross}</p>
-                      <p className="text-xs text-blue-400 mt-1">{result.lineCount} righe • {result.filename}</p>
+                    <div>
+                      <span className="text-slate-400">IVA totale: </span>
+                      <span className="font-medium text-slate-700">€ {totalVat.toFixed(2)}</span>
                     </div>
                   </div>
+                )}
 
-                  {/* Actions */}
-                  <div className="flex gap-3">
+                {/* Actions */}
+                <div className="px-8 py-5 flex gap-3">
+                  <button
+                    onClick={handleDownloadAll}
+                    className="flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <span>⬇️</span>
+                    {results.length === 1
+                      ? "Scarica XML FatturaPA"
+                      : `Scarica tutti (${results.length} file ZIP)`}
+                  </button>
+                  <button
+                    onClick={handleReset}
+                    className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-5 rounded-xl transition-colors text-sm"
+                  >
+                    Nuovo file
+                  </button>
+                </div>
+              </div>
+
+              {/* Individual invoice cards */}
+              <div className="space-y-3">
+                {results.map((result, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-xl shadow-sm border border-slate-200 px-6 py-4 flex items-center gap-4"
+                  >
+                    <div className="w-9 h-9 rounded-full bg-blue-50 text-blue-600 font-bold text-sm flex items-center justify-center flex-shrink-0">
+                      {idx + 1}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-slate-800 text-sm truncate">{result.customerName}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">
+                        N° {result.invoiceNumber} · {result.date} · {result.lineCount} righe
+                      </p>
+                    </div>
+                    <div className="text-right flex-shrink-0">
+                      <p className="font-semibold text-slate-800">€ {result.totalGross}</p>
+                      <p className="text-xs text-slate-400">{result.filename}</p>
+                    </div>
                     <button
-                      onClick={handleDownload}
-                      className="flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm"
+                      onClick={() => handleDownloadSingle(result)}
+                      title="Scarica questo XML"
+                      className="flex-shrink-0 p-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-600 text-slate-500 transition-colors"
                     >
-                      <span>⬇️</span> Scarica XML FatturaPA
-                    </button>
-                    <button
-                      onClick={handleReset}
-                      className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-5 rounded-xl transition-colors text-sm"
-                    >
-                      Nuovo file
+                      ⬇️
                     </button>
                   </div>
-                </div>
+                ))}
               </div>
 
               {/* Note */}
@@ -229,7 +282,7 @@ export default function App() {
                 <p className="font-semibold mb-1">⚠️ Prima di inviare allo SDI</p>
                 <ul className="space-y-1 text-amber-700 list-disc list-inside">
                   <li>Verifica il <strong>Regime Fiscale</strong> (impostato RF01 — ordinario)</li>
-                  <li>Il <strong>ProgressivoInvio</strong> deve essere univoco per ogni trasmissione</li>
+                  <li>Il <strong>ProgressivoInvio</strong> è auto-numerato 00001, 00002… — cambialo se hai già inviato fatture in precedenza</li>
                   <li>Carica su <a href="https://ivaservizi.agenziaentrate.gov.it/" target="_blank" rel="noopener noreferrer" className="underline font-medium">fatture e corrispettivi AdE</a> → Fattura elettronica → Invia fattura</li>
                 </ul>
               </div>

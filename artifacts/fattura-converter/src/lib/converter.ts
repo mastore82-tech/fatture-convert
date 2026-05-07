@@ -31,26 +31,11 @@ function getText(el: Element, tag: string): string {
   return el.querySelector(tag)?.textContent?.trim() ?? "";
 }
 
-export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(xmlString, "application/xml");
-
-  const parseError = doc.querySelector("parsererror");
-  if (parseError) {
-    throw new Error("Il file XML non è valido. Verifica che sia un export corretto di Danea Easyfatt.");
-  }
-
-  const root = doc.documentElement;
-  if (root.tagName !== "EasyfattDocuments") {
-    throw new Error("Il file non sembra un export di Danea Easyfatt. Cerca il tag radice <EasyfattDocuments>.");
-  }
-
-  const company = doc.querySelector("Company");
-  if (!company) throw new Error("Sezione <Company> non trovata nel file.");
-
-  const document = doc.querySelector("Document");
-  if (!document) throw new Error("Nessun <Document> trovato nel file.");
-
+function convertDocument(
+  document: Element,
+  company: Element,
+  progressivo: string
+): ConversionResult {
   // === Cedente (fornitore) ===
   const companyName = getText(company, "Name");
   const companyAddress = getText(company, "Address");
@@ -75,7 +60,7 @@ export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult 
   const customerPec = getText(document, "CustomerPec");
 
   // === Dati documento ===
-  const docType = getText(document, "DocumentType"); // I = fattura
+  const docType = getText(document, "DocumentType");
   const docDate = getText(document, "Date");
   const docNumber = getText(document, "Number");
   const docNumbering = getText(document, "Numbering");
@@ -103,7 +88,6 @@ export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult 
   // === Righe ===
   const rows = document.querySelectorAll("Row");
 
-  // Group by VAT rate
   interface VatGroup {
     aliquota: number;
     imponibile: number;
@@ -153,7 +137,6 @@ export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult 
       }
       vatGroups[vatPerc].imponibile += lineNetTotal;
     } else {
-      // Esente, non imponibile, etc.
       unitNetPrice = pricesIncludeVat ? priceRaw / (1 + vatPerc / 100) : priceRaw;
       lineNetTotal = pricesIncludeVat ? totalRaw / (1 + vatPerc / 100) : totalRaw;
     }
@@ -170,7 +153,7 @@ export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult 
     });
   });
 
-  // Compute imposta per group from official totals when single VAT rate
+  // Compute imposta per group
   const vatGroupKeys = Object.keys(vatGroups).map(Number);
   if (vatGroupKeys.length === 1) {
     const k = vatGroupKeys[0];
@@ -182,20 +165,12 @@ export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult 
     });
   }
 
-  // Determine FormatoTrasmissione
-  const formatoTrasmissione =
-    customerDestCode === "0000000" || customerDestCode === "" ? "FPR12" : "FPR12";
-
   // Determine TipoDocumento
-  let tipoDocumento = "TD01"; // fattura
-  if (docType === "NC" || docType === "N") tipoDocumento = "TD04"; // nota credito
-  else if (docType === "ND") tipoDocumento = "TD05"; // nota debito
+  let tipoDocumento = "TD01";
+  if (docType === "NC" || docType === "N") tipoDocumento = "TD04";
+  else if (docType === "ND") tipoDocumento = "TD05";
 
-  // Build CodiceDestinatario / PECDestinatario
   const hasCodiceDestinatario = customerDestCode && customerDestCode !== "0000000";
-
-  // === Build XML ===
-  const progressivo = "00001";
   const vatForFilename = companyVat || companyFiscal;
 
   let linesXml = "";
@@ -271,7 +246,7 @@ export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult 
         <IdCodice>${esc(vatForFilename)}</IdCodice>
       </IdTrasmittente>
       <ProgressivoInvio>${progressivo}</ProgressivoInvio>
-      <FormatoTrasmissione>${formatoTrasmissione}</FormatoTrasmissione>
+      <FormatoTrasmissione>FPR12</FormatoTrasmissione>
       ${destinatarioXml}
     </DatiTrasmissione>
 
@@ -358,4 +333,30 @@ export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult 
     totalGross: round2(totalGross),
     lineCount: lineItems.length,
   };
+}
+
+export function convertEasyfattToFatturaPA(xmlString: string): ConversionResult[] {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xmlString, "application/xml");
+
+  const parseError = doc.querySelector("parsererror");
+  if (parseError) {
+    throw new Error("Il file XML non è valido. Verifica che sia un export corretto di Danea Easyfatt.");
+  }
+
+  const root = doc.documentElement;
+  if (root.tagName !== "EasyfattDocuments") {
+    throw new Error("Il file non sembra un export di Danea Easyfatt. Cerca il tag radice <EasyfattDocuments>.");
+  }
+
+  const company = doc.querySelector("Company");
+  if (!company) throw new Error("Sezione <Company> non trovata nel file.");
+
+  const documents = Array.from(doc.querySelectorAll("Document"));
+  if (documents.length === 0) throw new Error("Nessun <Document> trovato nel file.");
+
+  return documents.map((docEl, idx) => {
+    const progressivo = String(idx + 1).padStart(5, "0");
+    return convertDocument(docEl, company, progressivo);
+  });
 }
