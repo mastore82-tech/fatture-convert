@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/fattura/"
+title = "Convertitore FatturaPA"
+version = "1.0.0"
+id = "artifacts/fattura-converter"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/fattura/" ]
+localPort = 21176
+
+[services.development]
+run = "pnpm --filter @workspace/fattura-converter run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fattura-converter", "run", "build" ]
+publicDir = "artifacts/fattura-converter/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21176"
+BASE_PATH = "/fattura/"
