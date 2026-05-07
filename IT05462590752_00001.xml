@@ -1,0 +1,914 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<p:FatturaElettronica versione="FPR12"
+  xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+  xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2 http://www.fatturapa.gov.it/export/fatturazione/sdi/fatturapa/v1.2/Schema_del_file_xml_FatturaPA_versione_1.2.xsd">
+
+  <FatturaElettronicaHeader>
+
+    <DatiTrasmissione>
+      <IdTrasmittente>
+        <IdPaese>IT</IdPaese>
+        <IdCodice>05462590752</IdCodice>
+      </IdTrasmittente>
+      <ProgressivoInvio>00001</ProgressivoInvio>
+      <FormatoTrasmissione>FPR12</FormatoTrasmissione>
+      <CodiceDestinatario>66OZKW1</CodiceDestinatario>
+    </DatiTrasmissione>
+
+    <CedentePrestatore>
+      <DatiAnagrafici>
+        <IdFiscaleIVA>
+          <IdPaese>IT</IdPaese>
+          <IdCodice>05462590752</IdCodice>
+        </IdFiscaleIVA>
+        <CodiceFiscale>05462590752</CodiceFiscale>
+        <Anagrafica>
+          <Denominazione>TP S.R.L.</Denominazione>
+        </Anagrafica>
+        <RegimeFiscale>RF01</RegimeFiscale>
+      </DatiAnagrafici>
+      <Sede>
+        <Indirizzo>Via Regina Margherita, 197</Indirizzo>
+        <CAP>73057</CAP>
+        <Comune>Taviano</Comune>
+        <Provincia>LE</Provincia>
+        <Nazione>IT</Nazione>
+      </Sede>
+      <Contatti>
+        <Telefono>08321835792</Telefono>
+        <Email>taviano@termopoint.it</Email>
+      </Contatti>
+    </CedentePrestatore>
+
+    <CessionarioCommittente>
+      <DatiAnagrafici>
+        <IdFiscaleIVA>
+          <IdPaese>IT</IdPaese>
+          <IdCodice>04583380755</IdCodice>
+        </IdFiscaleIVA>
+        <CodiceFiscale>RNNRSL63A70H147G</CodiceFiscale>
+        <Anagrafica>
+          <Denominazione>PRIMA IMPIANTI DI RENNA ROSSELLA LUCIA</Denominazione>
+        </Anagrafica>
+      </DatiAnagrafici>
+      <Sede>
+        <Indirizzo>VIA GIOSUE&apos; CARDUCCI 52</Indirizzo>
+        <CAP>73055</CAP>
+        <Comune>RACALE</Comune>
+        <Provincia>LE</Provincia>
+        <Nazione>IT</Nazione>
+      </Sede>
+    </CessionarioCommittente>
+
+  </FatturaElettronicaHeader>
+
+  <FatturaElettronicaBody>
+
+    <DatiGenerali>
+      <DatiGeneraliDocumento>
+        <TipoDocumento>TD01</TipoDocumento>
+        <Divisa>EUR</Divisa>
+        <Data>2026-05-07</Data>
+        <Numero>1/TA</Numero>
+        <ImportoTotaleDocumento>750.00</ImportoTotaleDocumento>
+        <Causale>PAGATA CONTANTI</Causale>
+      </DatiGeneraliDocumento>
+    </DatiGenerali>
+
+    <DatiBeniServizi>
+
+      <DettaglioLinee>
+        <NumeroLinea>1</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>01175</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>SCIVOLANTE VIKY GR. 250</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>3.77049</PrezzoUnitario>
+        <PrezzoTotale>3.77</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>2</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>OTT 121</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TEE OTTONE 3/4</Descrizione>
+        <Quantita>4.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>2.13115</PrezzoUnitario>
+        <PrezzoTotale>8.52</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>3</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>MU 127</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>NIPLO STRING M3/4X20</Descrizione>
+        <Quantita>4.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>2.08984</PrezzoUnitario>
+        <PrezzoTotale>8.36</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>4</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>MI 218</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>SIFONE INC. LAVATRICE CON PIASTRA ABS BIANCA</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>2.45082</PrezzoUnitario>
+        <PrezzoTotale>2.45</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>5</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>WC 6</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA WC PROL D.90 CON GUARNIZIONE E TAPPO</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>5.32787</PrezzoUnitario>
+        <PrezzoTotale>5.33</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>6</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 182</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AUMENTO INCASSO F 40/50 M PP</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.22951</PrezzoUnitario>
+        <PrezzoTotale>1.23</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>7</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 59</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA 50 a 45 PP</Descrizione>
+        <Quantita>20.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.49180</PrezzoUnitario>
+        <PrezzoTotale>9.84</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>8</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 60</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA 50 a 90 PP</Descrizione>
+        <Quantita>4.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.49180</PrezzoUnitario>
+        <PrezzoTotale>1.97</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>9</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 73</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA TECNICA 50 PP</Descrizione>
+        <Quantita>4.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.90164</PrezzoUnitario>
+        <PrezzoTotale>3.61</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>10</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 161</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TUBO 2MT 2B D. 50 PP</Descrizione>
+        <Quantita>3.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>3.27869</PrezzoUnitario>
+        <PrezzoTotale>9.84</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>11</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>MU 34</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>NIPLO DOPPIO PINZ ACQUA 20X20</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>2.54098</PrezzoUnitario>
+        <PrezzoTotale>2.54</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>12</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>IVR 3</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>COLLETTORE IVR C/RUB 3/4 2VIE</Descrizione>
+        <Quantita>2.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>7.80328</PrezzoUnitario>
+        <PrezzoTotale>15.61</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>13</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>IVR 4</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>COLLETTORE IVR C/RUB 3/4 3VIE</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>10.19672</PrezzoUnitario>
+        <PrezzoTotale>10.20</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>14</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>IVR 1</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>ADATTATORE MULTISTRATO 16x2 PER COLLETTORE IVR</Descrizione>
+        <Quantita>7.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.30328</PrezzoUnitario>
+        <PrezzoTotale>9.12</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>15</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>OTT 41</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>GOMITO OTTONE MF 3/4</Descrizione>
+        <Quantita>2.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.72131</PrezzoUnitario>
+        <PrezzoTotale>3.44</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>16</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>OTT 116</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TAPPO OTTONE M 3/4</Descrizione>
+        <Quantita>2.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.81967</PrezzoUnitario>
+        <PrezzoTotale>1.64</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>17</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>WC 5</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA WC PROL D.110 CON GUARNIZIONE E TAPPO</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>4.83607</PrezzoUnitario>
+        <PrezzoTotale>4.84</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>18</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 30</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>BRAGA RID 110/50 PP</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.88525</PrezzoUnitario>
+        <PrezzoTotale>1.89</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>19</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 25</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>BRAGA 50 PP</Descrizione>
+        <Quantita>2.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.98361</PrezzoUnitario>
+        <PrezzoTotale>1.97</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>20</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>EL503</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>SCATOLA INCASSO 3 POSTI 503</Descrizione>
+        <Quantita>16.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.32787</PrezzoUnitario>
+        <PrezzoTotale>5.25</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>21</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>VA 57</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VALVOLA SFERA MF 3/4 FARFALLA</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>4.42623</PrezzoUnitario>
+        <PrezzoTotale>26.56</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>22</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>OTT 41</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>GOMITO OTTONE MF 3/4</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.63934</PrezzoUnitario>
+        <PrezzoTotale>9.84</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>23</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>OTT 65</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>NIPLES OTTONE 3/4</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.81967</PrezzoUnitario>
+        <PrezzoTotale>4.92</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>24</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>OTT 121</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TEE OTTONE 3/4</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.96721</PrezzoUnitario>
+        <PrezzoTotale>11.80</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>25</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>OTT 116</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TAPPO OTTONE M 3/4</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.81967</PrezzoUnitario>
+        <PrezzoTotale>4.92</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>26</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>465</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>NIPLO STRING M 3/4X26</Descrizione>
+        <Quantita>15.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>5.00000</PrezzoUnitario>
+        <PrezzoTotale>75.00</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>27</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>MU 9</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>GOMITO PINZ ACQUA F1/2X16</Descrizione>
+        <Quantita>21.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.55738</PrezzoUnitario>
+        <PrezzoTotale>32.70</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>28</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>IVR 4</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>COLLETTORE IVR C/RUB 3/4 3VIE</Descrizione>
+        <Quantita>3.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>9.59836</PrezzoUnitario>
+        <PrezzoTotale>28.80</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>29</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>IVR 5</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>COLLETTORE IVR C/RUB 3/4 4VIE</Descrizione>
+        <Quantita>3.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>12.00000</PrezzoUnitario>
+        <PrezzoTotale>36.00</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>30</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>IVR 1</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>ADATTATORE MULTISTRATO 16x2 PER COLLETTORE IVR</Descrizione>
+        <Quantita>21.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.19672</PrezzoUnitario>
+        <PrezzoTotale>25.13</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>31</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>VA 47</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VALVOLA SFERA FF 3/4 FARFALLA</Descrizione>
+        <Quantita>3.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>4.67213</PrezzoUnitario>
+        <PrezzoTotale>14.02</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>32</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>CLI 7</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CASSETTA INCASSO CLIMA</Descrizione>
+        <Quantita>3.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>4.30328</PrezzoUnitario>
+        <PrezzoTotale>12.91</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>33</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>7425</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CASSETTA 400X250 FAR</Descrizione>
+        <Quantita>2.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>17.21311</PrezzoUnitario>
+        <PrezzoTotale>34.43</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>34</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>00006</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>SUPPORTO PER CASSETTA FAR 3/4</Descrizione>
+        <Quantita>4.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.59836</PrezzoUnitario>
+        <PrezzoTotale>6.39</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>35</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>ARI 71</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TAPPO PROVA IMPIANTO BLU 1/2</Descrizione>
+        <Quantita>15.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.17213</PrezzoUnitario>
+        <PrezzoTotale>2.58</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>36</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>ARI 73</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TAPPO PROVA IMPIANTO ROSSO 1/2</Descrizione>
+        <Quantita>15.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.17213</PrezzoUnitario>
+        <PrezzoTotale>2.58</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>37</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>WC 6</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA WC PROL D.90 CON GUARNIZIONE E TAPPO</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>5.32787</PrezzoUnitario>
+        <PrezzoTotale>5.33</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>38</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>WC 5</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA WC PROL D.110 CON GUARNIZIONE E TAPPO</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>4.83607</PrezzoUnitario>
+        <PrezzoTotale>4.84</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>39</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 32</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>BRAGA RID 110/90 PP</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>6.14754</PrezzoUnitario>
+        <PrezzoTotale>6.15</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>40</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 30</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>BRAGA RID 110/50 PP</Descrizione>
+        <Quantita>3.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.88525</PrezzoUnitario>
+        <PrezzoTotale>5.66</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>41</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 25</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>BRAGA 50 PP</Descrizione>
+        <Quantita>9.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.98361</PrezzoUnitario>
+        <PrezzoTotale>8.85</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>42</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 59</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA 50 a 45 PP</Descrizione>
+        <Quantita>21.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.49180</PrezzoUnitario>
+        <PrezzoTotale>10.33</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>43</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 57</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA 50 a 15 PP</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.49180</PrezzoUnitario>
+        <PrezzoTotale>2.95</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>44</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 58</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA 50 a 30 PP</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.49180</PrezzoUnitario>
+        <PrezzoTotale>2.95</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>45</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 112</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TEE 50 PP</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.14754</PrezzoUnitario>
+        <PrezzoTotale>6.89</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>46</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 105</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TAPPO DI CHIUSURA D.50 PP</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.40984</PrezzoUnitario>
+        <PrezzoTotale>2.46</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>47</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 136</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TUBO 0,50MT 2B D.110 PP</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>3.11475</PrezzoUnitario>
+        <PrezzoTotale>18.69</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>48</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 133</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TUBO 0,50MT 2B D. 50 PP</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.39344</PrezzoUnitario>
+        <PrezzoTotale>8.36</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>49</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 147</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TUBO 1MT 2B D. 50 PP</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>2.13115</PrezzoUnitario>
+        <PrezzoTotale>12.79</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>50</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 73</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA TECNICA 50 PP</Descrizione>
+        <Quantita>6.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.90164</PrezzoUnitario>
+        <PrezzoTotale>5.41</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>51</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>00006</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>SUPPORTO PER CASSETTA FAR 3/4</Descrizione>
+        <Quantita>8.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.59836</PrezzoUnitario>
+        <PrezzoTotale>12.79</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>52</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>MU 16X2RB</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>ROTOLO TUBO MULTISTRATO BLU RIV PEX-B 16X2 rotolo 50MT</Descrizione>
+        <Quantita>50.00</Quantita>
+        <UnitaMisura>mt</UnitaMisura>
+        <PrezzoUnitario>0.73770</PrezzoUnitario>
+        <PrezzoTotale>36.89</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>53</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 42</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA 110 a 45 PP</Descrizione>
+        <Quantita>4.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.88525</PrezzoUnitario>
+        <PrezzoTotale>7.54</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>54</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 21</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>BRAGA 110 PP</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>2.86885</PrezzoUnitario>
+        <PrezzoTotale>2.87</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>55</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 31</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>BRAGA RID 110/75 PP</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>3.27869</PrezzoUnitario>
+        <PrezzoTotale>3.28</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>56</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 147</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>TUBO 1MT 2B D. 50 PP</Descrizione>
+        <Quantita>3.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>1.72131</PrezzoUnitario>
+        <PrezzoTotale>5.16</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>57</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 59</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>CURVA 50 a 45 PP</Descrizione>
+        <Quantita>5.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>0.49180</PrezzoUnitario>
+        <PrezzoTotale>2.46</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DettaglioLinee>
+        <NumeroLinea>58</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>Cod. art.</CodiceTipo>
+          <CodiceValore>TUB 288</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AUMENTO INCASSO F 50/75 M PP</Descrizione>
+        <Quantita>1.00</Quantita>
+        <UnitaMisura>pz</UnitaMisura>
+        <PrezzoUnitario>2.16393</PrezzoUnitario>
+        <PrezzoTotale>2.16</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+      </DettaglioLinee>
+
+      <DatiRiepilogo>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <ImponibileImporto>614.75</ImponibileImporto>
+        <Imposta>135.25</Imposta>
+        <EsigibilitaIVA>I</EsigibilitaIVA>
+      </DatiRiepilogo>
+
+    </DatiBeniServizi>
+
+    <DatiPagamento>
+      <CondizioniPagamento>TP02</CondizioniPagamento>
+      <DettaglioPagamento>
+        <ModalitaPagamento>MP01</ModalitaPagamento>
+        <DataScadenzaPagamento>2026-05-07</DataScadenzaPagamento>
+        <ImportoPagamento>750.00</ImportoPagamento>
+      </DettaglioPagamento>
+    </DatiPagamento>
+
+  </FatturaElettronicaBody>
+
+</p:FatturaElettronica>

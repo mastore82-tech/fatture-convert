@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "992Fv-UmMSJGWMV2XIsrZ"
+uri = "file://IT05462590752_00001.xml"
+type = "unspecified"
+title = "Fattura Elettronica FatturaPA — IT05462590752_00001.xml"
