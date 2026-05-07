@@ -1,5 +1,4 @@
 import { useState, useRef, useCallback } from "react";
-import JSZip from "jszip";
 import { convertEasyfattToFatturaPA, type ConversionResult } from "@/lib/converter";
 
 type Step = "idle" | "ready" | "success" | "error";
@@ -53,25 +52,6 @@ export default function App() {
     const a = document.createElement("a");
     a.href = url;
     a.download = result.filename;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleDownloadAll = async () => {
-    if (results.length === 0) return;
-    if (results.length === 1) {
-      handleDownloadSingle(results[0]);
-      return;
-    }
-    const zip = new JSZip();
-    results.forEach((r) => {
-      zip.file(r.filename, r.xml);
-    });
-    const blob = await zip.generateAsync({ type: "blob" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "fatture_pa.zip";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -190,7 +170,8 @@ export default function App() {
           {/* Success */}
           {step === "success" && results.length > 0 && (
             <div className="space-y-4">
-              {/* Header card */}
+
+              {/* Header banner */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div className="bg-green-50 border-b border-green-100 px-8 py-5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -201,89 +182,98 @@ export default function App() {
                           ? "Conversione completata!"
                           : `${results.length} fatture convertite!`}
                       </p>
-                      <p className="text-sm text-green-600">File pronti per il portale SDI</p>
+                      <p className="text-sm text-green-600">
+                        {results.length === 1
+                          ? "File pronto per il portale SDI"
+                          : "Scarica ogni XML e caricalo singolarmente sul portale SDI"}
+                      </p>
                     </div>
                   </div>
                   {results.length > 1 && (
                     <div className="text-right">
                       <p className="text-xs text-green-600 font-medium">Totale complessivo</p>
                       <p className="text-xl font-bold text-green-800">€ {totalGross.toFixed(2)}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">
+                        imp. € {totalNet.toFixed(2)} · IVA € {totalVat.toFixed(2)}
+                      </p>
                     </div>
                   )}
                 </div>
 
-                {/* Summary totals for multi-invoice */}
-                {results.length > 1 && (
-                  <div className="px-8 py-4 bg-slate-50 border-b border-slate-100 flex gap-6 text-sm">
-                    <div>
-                      <span className="text-slate-400">Imponibile totale: </span>
-                      <span className="font-medium text-slate-700">€ {totalNet.toFixed(2)}</span>
-                    </div>
-                    <div>
-                      <span className="text-slate-400">IVA totale: </span>
-                      <span className="font-medium text-slate-700">€ {totalVat.toFixed(2)}</span>
-                    </div>
+                {/* Single invoice action */}
+                {results.length === 1 && (
+                  <div className="px-8 py-5 flex gap-3">
+                    <button
+                      onClick={() => handleDownloadSingle(results[0])}
+                      className="flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm"
+                    >
+                      <span>⬇️</span> Scarica XML FatturaPA
+                    </button>
+                    <button
+                      onClick={handleReset}
+                      className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-5 rounded-xl transition-colors text-sm"
+                    >
+                      Nuovo file
+                    </button>
                   </div>
                 )}
 
-                {/* Actions */}
-                <div className="px-8 py-5 flex gap-3">
-                  <button
-                    onClick={handleDownloadAll}
-                    className="flex-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm"
-                  >
-                    <span>⬇️</span>
-                    {results.length === 1
-                      ? "Scarica XML FatturaPA"
-                      : `Scarica tutti (${results.length} file ZIP)`}
-                  </button>
-                  <button
-                    onClick={handleReset}
-                    className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-5 rounded-xl transition-colors text-sm"
-                  >
-                    Nuovo file
-                  </button>
-                </div>
-              </div>
-
-              {/* Individual invoice cards */}
-              <div className="space-y-3">
-                {results.map((result, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-white rounded-xl shadow-sm border border-slate-200 px-6 py-4 flex items-center gap-4"
-                  >
-                    <div className="w-9 h-9 rounded-full bg-blue-50 text-blue-600 font-bold text-sm flex items-center justify-center flex-shrink-0">
-                      {idx + 1}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-medium text-slate-800 text-sm truncate">{result.customerName}</p>
-                      <p className="text-xs text-slate-400 mt-0.5">
-                        N° {result.invoiceNumber} · {result.date} · {result.lineCount} righe
-                      </p>
-                    </div>
-                    <div className="text-right flex-shrink-0">
-                      <p className="font-semibold text-slate-800">€ {result.totalGross}</p>
-                      <p className="text-xs text-slate-400">{result.filename}</p>
-                    </div>
+                {/* Multi-invoice: just reset button in header */}
+                {results.length > 1 && (
+                  <div className="px-8 py-4 flex justify-end">
                     <button
-                      onClick={() => handleDownloadSingle(result)}
-                      title="Scarica questo XML"
-                      className="flex-shrink-0 p-2 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-600 text-slate-500 transition-colors"
+                      onClick={handleReset}
+                      className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-lg transition-colors text-sm"
                     >
-                      ⬇️
+                      Nuovo file
                     </button>
                   </div>
-                ))}
+                )}
               </div>
+
+              {/* Individual invoice cards — each with its own prominent download button */}
+              {results.length > 1 && (
+                <div className="space-y-3">
+                  {results.map((result, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden"
+                    >
+                      <div className="px-6 py-4 flex items-center gap-4">
+                        <div className="w-9 h-9 rounded-full bg-blue-50 text-blue-600 font-bold text-sm flex items-center justify-center flex-shrink-0">
+                          {idx + 1}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-slate-800 text-sm truncate">{result.customerName}</p>
+                          <p className="text-xs text-slate-400 mt-0.5">
+                            N° {result.invoiceNumber} · {result.date} · {result.lineCount} righe
+                          </p>
+                        </div>
+                        <div className="text-right flex-shrink-0 mr-2">
+                          <p className="font-semibold text-slate-800">€ {result.totalGross}</p>
+                          <p className="text-xs text-slate-400 font-mono">{result.filename}</p>
+                        </div>
+                      </div>
+                      <div className="px-6 pb-4">
+                        <button
+                          onClick={() => handleDownloadSingle(result)}
+                          className="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm shadow-sm"
+                        >
+                          <span>⬇️</span> Scarica {result.filename}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* Note */}
               <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 text-sm text-amber-800">
                 <p className="font-semibold mb-1">⚠️ Prima di inviare allo SDI</p>
                 <ul className="space-y-1 text-amber-700 list-disc list-inside">
                   <li>Verifica il <strong>Regime Fiscale</strong> (impostato RF01 — ordinario)</li>
-                  <li>Il <strong>ProgressivoInvio</strong> è auto-numerato 00001, 00002… — cambialo se hai già inviato fatture in precedenza</li>
-                  <li>Carica su <a href="https://ivaservizi.agenziaentrate.gov.it/" target="_blank" rel="noopener noreferrer" className="underline font-medium">fatture e corrispettivi AdE</a> → Fattura elettronica → Invia fattura</li>
+                  <li>Il <strong>ProgressivoInvio</strong> corrisponde al numero fattura Danea</li>
+                  <li>Carica su <a href="https://ivaservizi.agenziaentrate.gov.it/" target="_blank" rel="noopener noreferrer" className="underline font-medium">fatture e corrispettivi AdE</a> → Fattura elettronica → Invia fattura (un file XML alla volta)</li>
                 </ul>
               </div>
             </div>
